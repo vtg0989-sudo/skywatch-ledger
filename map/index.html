@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sightings Map | Skywatch Ledger</title>
+<meta name="description" content="Interactive map of every UFO, UAP, drone, fireball and cryptid report covered by Skywatch Ledger, rated for verifiability and marked when explained.">
+<meta property="og:title" content="Sightings Map | Skywatch Ledger">
+<meta property="og:description" content="Interactive map of every UFO, UAP, drone, fireball and cryptid report covered by Skywatch Ledger, rated for verifiability and marked when explained.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skywatchledger.com/map/">
+<meta property="og:image" content="https://skywatchledger.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://skywatchledger.com/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4798121032462529" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css?v=6">
+<link rel="alternate" type="application/rss+xml" title="Skywatch Ledger UAP Log" href="https://skywatchledger.com/feed.xml">
+</head>
+<body>
+<nav class="topnav" aria-label="Main"><div class="wrap">
+  <a class="tn-brand" href="../">Skywatch<span>Ledger</span></a>
+  <div class="tn-links">
+    <a href="../is-it-a-ufo/">UFO checker</a>
+    <a href="../map/">Map</a>
+    <div class="tn-dd">
+      <button type="button" class="tn-dd-btn" aria-expanded="false" aria-haspopup="true">Evidence <span aria-hidden="true">▾</span></button>
+      <div class="tn-menu">
+        <a href="../evidence/">Official footage</a>
+        <a href="../evidence/whistleblowers/">Whistleblowers</a>
+        <a href="../evidence/releases/">Gov file releases</a>
+      </div>
+    </div>
+    <a href="../craft-types/">Craft types</a>
+    <a href="../timeline/">Timeline</a>
+    <a href="../blog/">UAP Log</a>
+    <a href="../arcade/">Arcade</a>
+    <a href="../shop/">Shop</a>
+  </div>
+</div></nav>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+.map-page{padding-block:28px 48px;display:grid;gap:18px}
+.map-page h1{font-size:clamp(36px,6vw,56px)}
+.map-filters{display:grid;gap:10px}
+.fgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fgroup>span{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-width:76px}
+.chip{font:500 13px var(--mono);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed="true"]{color:var(--fg);border-color:var(--muted)}
+.chip:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip[aria-pressed="false"] i{opacity:.3}
+#map{height:min(62vh,560px);min-height:340px;border:1px solid var(--line);border-radius:6px;background:#0d111a}
+.map-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:400 13px var(--mono);color:var(--muted)}
+.map-key{display:flex;flex-wrap:wrap;gap:6px 16px}
+.map-key b{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--muted);vertical-align:-1px;margin-right:5px}
+.map-key .hollow{background:transparent}.map-key .solid{background:var(--muted)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.leaflet-popup-content{font:15px/1.45 var(--body);margin:12px 14px}
+.leaflet-popup-content a{color:var(--accent)}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.leaflet-control-attribution{background:rgba(10,13,20,.8)!important;color:var(--muted)!important}
+.leaflet-control-attribution a{color:var(--muted)!important}
+.leaflet-bar a,.leaflet-touch .leaflet-bar a{background:var(--surface);color:var(--fg);border-color:var(--line)}
+.leaflet-bar a:hover{background:var(--bg)}
+.pop-meta{font:400 12px var(--mono);color:var(--muted);margin-top:6px;display:block}
+.slist{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.slist li{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:grid;gap:4px}
+.slist .row{display:flex;flex-wrap:wrap;gap:6px 12px;font:400 12px var(--mono);color:var(--muted);align-items:center}
+.badge{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px;border:1px solid currentColor}
+.slist a{color:var(--accent)}
+.slist .st{color:var(--fg)}
+.slist .st.ex{color:var(--muted)}
+.empty{color:var(--muted)}
+</style>
+<div class="wrap map-page">
+<nav class="crumbs"><a href="../">Skywatch Ledger</a></nav>
+<h1>Sightings map</h1>
+<p class="muted">Every report the UAP Log has covered, rated for how verifiable it is and marked once an ordinary explanation turns up. Solid dots are still unresolved; hollow dots have a likely or confirmed explanation.</p>
+<div class="map-filters" id="filters">
+  <div class="fgroup" data-key="category"><span>Type</span></div>
+  <div class="fgroup" data-key="rating"><span>Rating</span></div>
+  <div class="fgroup" data-key="status"><span>Status</span></div>
+</div>
+<div id="map" role="region" aria-label="Map of covered sightings"></div>
+<div class="map-meta"><span id="count">Loading…</span><span class="map-key"><span><b class="solid"></b>Unresolved</span><span><b class="hollow"></b>Explained or likely explained</span><span>Bigger dot = stronger evidence</span></span></div>
+<h2>All covered reports</h2>
+<ul class="slist" id="list"></ul>
+<p class="muted">Saw something yourself? Run it through the <a href="../is-it-a-ufo/" style="color:var(--accent)">UFO checker</a> first. Locations are approximate: an airport, a city or the middle of the area where people reported it.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  var CATS={uap:["UAP / lights","#ffb547"],drone:["Drones","#7fd3ff"],fireball:["Fireballs & re-entries","#ff6b5e"],cryptid:["Cryptids","#7ee08a"],records:["Official records","#c9a2ff"]};
+  var RATINGS={Strong:9,Moderate:7,Weak:5};
+  var STATUS={open:"Unresolved",explained:"Explained or likely"};
+  var on={category:{},rating:{},status:{}};
+  Object.keys(CATS).forEach(function(k){on.category[k]=true});
+  Object.keys(RATINGS).forEach(function(k){on.rating[k]=true});
+  Object.keys(STATUS).forEach(function(k){on.status[k]=true});
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function stKey(d){return /^unresolved/i.test(d.status)?"open":"explained"}
+  function fmt(d){var p=d.split("-");return new Date(Date.UTC(+p[0],p[1]-1,+p[2])).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}
+  function chip(group,key,label,color){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed","true");
+    b.innerHTML=(color?'<i style="background:'+color+'"></i>':"")+esc(label);
+    b.addEventListener("click",function(){on[group][key]=!on[group][key];b.setAttribute("aria-pressed",on[group][key]);render()});
+    document.querySelector('.fgroup[data-key="'+group+'"]').appendChild(b);
+  }
+  Object.keys(CATS).forEach(function(k){chip("category",k,CATS[k][0],CATS[k][1])});
+  Object.keys(RATINGS).forEach(function(k){chip("rating",k,k)});
+  Object.keys(STATUS).forEach(function(k){chip("status",k,STATUS[k])});
+  var map=null,layer=null,data=[],fitted=false;
+  if(window.L){
+  map=L.map("map",{worldCopyJump:true,scrollWheelZoom:false}).setView([25,0],2);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:12,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  map.on("focus",function(){map.scrollWheelZoom.enable()});map.on("blur",function(){map.scrollWheelZoom.disable()});
+  layer=L.layerGroup().addTo(map);
+  }else{document.getElementById("map").innerHTML='<p class="empty" style="padding:16px">The map couldn\'t load. The full list is below.</p>'}
+  function links(d){return (d.post?'<a href="../blog/'+esc(d.post)+'">Read the report</a> · ':"")+'<a href="'+esc(d.source)+'" target="_blank" rel="noopener">Source</a>'}
+  function render(){
+    if(layer)layer.clearLayers();var list=document.getElementById("list");list.innerHTML="";var shown=0,pts=[];
+    data.forEach(function(d){
+      var cat=CATS[d.category]?d.category:"uap",r=RATINGS[d.rating]?d.rating:"Weak",st=stKey(d);
+      if(!on.category[cat]||!on.rating[r]||!on.status[st])return;
+      shown++;var col=CATS[cat][1];
+      var meta=esc(fmt(d.date))+" · "+esc(d.place)+" · "+esc(r)+" · "+esc(d.status);
+      if(d.lat!=null&&layer){
+        var m=L.circleMarker([d.lat,d.lon],{radius:RATINGS[r],color:col,weight:2,fillColor:col,fillOpacity:st==="open"?.85:.12});
+        m.bindPopup("<strong>"+esc(d.title)+"</strong><span class=\"pop-meta\">"+meta+"</span><span class=\"pop-meta\">"+links(d)+"</span>");
+        m.addTo(layer);pts.push([d.lat,d.lon]);
+      }
+      var li=document.createElement("li");
+      li.innerHTML='<div class="row"><span class="badge" style="color:'+col+'">'+esc(CATS[cat][0])+'</span><span>'+esc(fmt(d.date))+'</span><span>'+esc(r)+'</span><span>'+esc(d.place)+(d.lat==null?" (not mapped)":"")+'</span></div><strong>'+esc(d.title)+'</strong><div class="row"><span class="st'+(st==="open"?"":" ex")+'">'+esc(d.status)+'</span><span>'+links(d)+'</span></div>';
+      list.appendChild(li);
+    });
+    if(!shown)list.innerHTML='<li class="empty">No reports match these filters.</li>';
+    document.getElementById("count").textContent="Showing "+shown+" of "+data.length+" reports";
+    if(map&&!fitted&&pts.length>1){map.fitBounds(pts,{padding:[30,30],maxZoom:5});fitted=true}
+  }
+  fetch("sightings.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){data=j;render()}).catch(function(){document.getElementById("count").textContent="Couldn't load the sightings data. Try reloading the page."});
+})();
+</script>
+<footer><div class="wrap site-foot"><p>Affiliate disclosure: links marked "Check price" may be affiliate links. If you buy through them, this site may earn a commission at no added cost to you. Figures are from public government reports; follow the sources and judge for yourself.</p><p>As an Amazon Associate, Skywatch Ledger earns from qualifying purchases.</p><nav><a href="../">Home</a><a href="../blog/">UAP Log</a><a href="../is-it-a-ufo/">UFO checker</a><a href="../timeline/">Timeline</a><a href="../evidence/">Evidence room</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms of use</a><a href="https://skywatchledger.com/feed.xml">RSS feed</a></nav></div></footer>
+<script>(function(){var p=location.pathname.replace(/index\.html$/,"");document.querySelectorAll(".tn-links a").forEach(function(a){var h=new URL(a.href).pathname;if(h!=="/"&&p.indexOf(h)===0)a.setAttribute("aria-current","page");});})();</script>
+<script>(function(){var d=document.querySelector(".tn-dd");if(!d)return;var b=d.querySelector(".tn-dd-btn");b.addEventListener("click",function(e){e.stopPropagation();var o=d.classList.toggle("open");b.setAttribute("aria-expanded",o);});document.addEventListener("click",function(){d.classList.remove("open");b.setAttribute("aria-expanded","false");});document.addEventListener("keydown",function(e){if(e.key==="Escape"){d.classList.remove("open");b.setAttribute("aria-expanded","false");}});if(location.pathname.indexOf("/evidence/")===0)b.setAttribute("aria-current","page");})();</script>
+</body>
+</html>

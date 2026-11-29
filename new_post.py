@@ -81,15 +81,39 @@ def feed(posts, limit=30):
            f'<language>en-us</language><lastBuildDate>{last}</lastBuildDate>\n' + items + '</channel></rss>\n')
     open(os.path.join(ROOT,'feed.xml'),'w').write(out)
 
+def sightings_json():
+    """Build map/sightings.json from _sightings-log.md (see the format note at the top of that file)."""
+    import json
+    path = os.path.join(ROOT, '_sightings-log.md')
+    if not os.path.exists(path): return
+    out = []
+    for line in open(path).read().split('\n'):
+        if not line.startswith('- '): continue
+        f = [x.strip() for x in line[2:].split(' | ')]
+        if len(f) < 3: continue
+        f += [''] * (9 - len(f))
+        date, title, src, rating, cat, ll, place, status, post = f[:9]
+        lat = lon = None
+        if ll:
+            try: lat, lon = (round(float(v), 4) for v in ll.split(','))
+            except ValueError: pass
+        if post and not os.path.exists(os.path.join(ROOT, 'blog', post)): post = ''
+        out.append(dict(date=date, title=title, source=src, rating=rating or None, category=cat or 'uap',
+                        lat=lat, lon=lon, place=place, status=status or 'unresolved', post=post or None))
+    out.sort(key=lambda x: x['date'], reverse=True)
+    os.makedirs(os.path.join(ROOT, 'map'), exist_ok=True)
+    open(os.path.join(ROOT, 'map', 'sightings.json'), 'w').write(json.dumps(out, ensure_ascii=False, indent=0))
+
 def rebuild():
     posts = all_posts()
     write_list(os.path.join(ROOT,'index.html'), 'blog/', posts, limit=5)
     write_list(os.path.join(ROOT,'blog','index.html'), '', posts)
     feed(posts)
+    sightings_json()
     sitemap()
 
 def sitemap():
-    urls = ['', 'is-it-a-ufo/', 'timeline/', 'evidence/', 'evidence/whistleblowers/', 'evidence/releases/', 'craft-types/', 'shop/', 'arcade/', 'blog/', 'privacy.html', 'terms.html'] + sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT,'blog','*.html')) if not p.endswith('index.html'))
+    urls = ['', 'is-it-a-ufo/', 'timeline/', 'evidence/', 'evidence/whistleblowers/', 'evidence/releases/', 'craft-types/', 'shop/', 'arcade/', 'blog/', 'map/', 'privacy.html', 'terms.html'] + sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT,'blog','*.html')) if not p.endswith('index.html'))
     open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{BASE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 
 def main():
