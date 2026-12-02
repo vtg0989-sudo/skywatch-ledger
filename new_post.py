@@ -27,6 +27,7 @@ def head(root, title, desc):
 def item(date, href, title, excerpt, img=None):
     d = datetime.date.fromisoformat(date)
     if img:
+        img = re.sub(r'/\d+px-', '/330px-', img, count=1) if 'wikimedia.org/wikipedia/commons/thumb/' in img else img  # small thumb for lists
         return (f'<article class="post-item has-thumb"><img class="pi-thumb" src="{html.escape(img)}" alt="" loading="lazy"><time datetime="{date}">{d.strftime("%b %-d, %Y")}</time>'
                 f'<h3><a href="{href}">{html.escape(title)}</a></h3><p>{html.escape(excerpt)}</p></article>')
     return (f'<article class="post-item"><time datetime="{date}">{d.strftime("%b %-d, %Y")}</time>'
