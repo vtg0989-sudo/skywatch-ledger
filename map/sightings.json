@@ -1,5 +1,17 @@
 [
 {
+"date": "2026-12-02",
+"title": "Fragmenting fireball over Chita, Buryatia and Yakutia, Dec 1 ~08:00 local (astronomers: Zhuque-2E upper stage re-entry, NORAD 69095)",
+"source": "https://tass.ru/obschestvo/28370767",
+"rating": "Strong",
+"category": "fireball",
+"lat": 52.03,
+"lon": 113.5,
+"place": "Chita, Zabaykalsky Krai, Russia",
+"status": "likely: Zhuque-2E rocket stage re-entry",
+"post": "2026-12-02-sightings-2026-12-02-0011.html"
+},
+{
 "date": "2026-11-30",
 "title": "Burning object with smoke trail filmed over Viedma/Carmen de Patagones, Argentina, Nov 29 ~00:56 local (unexplained; possibly re-entry or meteor)",
 "source": "https://www.noticiasnet.com.ar/noticias/2026/11/29/237255-misterio-en-el-cielo-un-objeto-envuelto-en-humo-y-fuego-sorprendio-a-vecinos",
@@ -10,6 +22,18 @@
 "place": "Viedma and Carmen de Patagones, Río Negro, Argentina",
 "status": "possibly: space debris re-entry or meteor (unconfirmed)",
 "post": "2026-11-30-sightings-2026-11-30-0005.html"
+},
+{
+"date": "2026-11-30",
+"title": "Nine lights in triangle filmed ~3 hours near Trelew airport, Chubut, Argentina, ~Nov 25–26 (phone video; unexplained)",
+"source": "https://fuego24.com/nacionales-e-internacionales/nueve-luces-en-el-cielo-y-una-figura-triangular-el-extrano-fenomeno-que-sorprendio-a-trelew",
+"rating": "Moderate",
+"category": "uap",
+"lat": -43.21,
+"lon": -65.27,
+"place": "Near Almirante Zar Airport, Trelew, Chubut, Argentina",
+"status": "unresolved",
+"post": "2026-11-30-sightings-2026-11-30-0806.html"
 },
 {
 "date": "2026-11-29",
