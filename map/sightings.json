@@ -1,5 +1,29 @@
 [
 {
+"date": "2026-12-03",
+"title": "Fireball over Oregon, Dec 2 ~2:17 am PST, seen BC to San Jose; GOES GLM detection, sonic boom on seismometers per MyRadar (likely meteor; OMSI: unconfirmed)",
+"source": "https://www.kptv.com/2026/12/02/bright-object-spotted-over-oregon-sparks-questions/",
+"rating": "Strong",
+"category": "fireball",
+"lat": 43.25,
+"lon": -121.0,
+"place": "South-southeast of Bend, Oregon, USA",
+"status": "likely: meteor (unconfirmed)",
+"post": "2026-12-03-sightings-2026-12-03-0010.html"
+},
+{
+"date": "2026-12-03",
+"title": "Glowing sphere filmed passing behind Popocatépetl on Altzomoni webcam, Dec 1 20:58 local (no official explanation)",
+"source": "https://www.unotv.com/estados/puebla/misterioso-objeto-luminoso-desaparece-detras-del-popocatepetl-y-desata-teorias/",
+"rating": "Moderate",
+"category": "uap",
+"lat": 19.02,
+"lon": -98.62,
+"place": "Popocatépetl volcano, Mexico",
+"status": "unresolved",
+"post": "2026-12-03-sightings-2026-12-03-0010.html"
+},
+{
 "date": "2026-12-02",
 "title": "Fragmenting fireball over Chita, Buryatia and Yakutia, Dec 1 ~08:00 local (astronomers: Zhuque-2E upper stage re-entry, NORAD 69095)",
 "source": "https://tass.ru/obschestvo/28370767",
