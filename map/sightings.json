@@ -1,5 +1,77 @@
 [
 {
+"date": "2026-12-17",
+"title": "Disclosure Foundation briefing (Dec 15) ties Dec 2025 night helicopter flight with hour-long \"close UAP encounters\" (official log released May 2026) to White Sands Missile Range (location is Foundation's assessment)",
+"source": "https://disclosure.org/research/white-sands-uap-briefing",
+"rating": "Moderate",
+"category": "records",
+"lat": 32.38,
+"lon": -106.48,
+"place": "White Sands Missile Range, New Mexico, USA",
+"status": "unresolved",
+"post": "2026-12-17-sightings-2026-12-17-0010.html"
+},
+{
+"date": "2026-12-17",
+"title": "Truck driver James Hall reports Bigfoot near Gold Bond plant, National City, Iosco County, MI, Dec 13 ~11 pm (BFRO Class A; no photos)",
+"source": "https://www.yahoo.com/news/us/articles/truck-driver-saw-humanish-face-181417815.html",
+"rating": "Moderate",
+"category": "cryptid",
+"lat": 44.36,
+"lon": -83.69,
+"place": "National City, Iosco County, Michigan, USA",
+"status": "unresolved",
+"post": "2026-12-17-sightings-2026-12-17-0010.html"
+},
+{
+"date": "2026-12-17",
+"title": "Three hikers report dark upright figure and tree knocks in Pachaug State Forest, Voluntown, CT, Dec 6 (no photos; CT DEEP: possibly black bear)",
+"source": "https://www.wfsb.com/2026/12/16/hikers-report-possible-bigfoot-sighting-pachaug-state-forest/",
+"rating": "Weak",
+"category": "cryptid",
+"lat": 41.58,
+"lon": -71.87,
+"place": "Pachaug State Forest, Voluntown, Connecticut, USA",
+"status": "possibly: black bear",
+"post": "2026-12-17-sightings-2026-12-17-0010.html"
+},
+{
+"date": "2026-12-16",
+"title": "Delta DL500 (ATL–LAX) crew reports multiple fast red/white lights above airliner over western Oklahoma, Dec 15 night (unauthenticated ATC audio; possibly Starlink flares)",
+"source": "https://www.ibtimes.co.uk/delta-pilots-unexplained-lights-over-oklahoma-1839228",
+"rating": "Moderate",
+"category": "uap",
+"lat": 35.41,
+"lon": -99.4,
+"place": "Near Elk City, Oklahoma, USA",
+"status": "possibly: Starlink flares (unconfirmed)",
+"post": "2026-12-16-sightings-2026-12-16-2229.html"
+},
+{
+"date": "2026-12-16",
+"title": "Geminid fireball over Abu Dhabi, Dec 15 03:48 local, peak mag −5.1 (International Astronomy Center, infrared camera)",
+"source": "https://gulfnews.com/uae/geminid-meteor-shower-how-astronomers-used-infrared-imaging-to-capture-a-dazzling-fireball-over-abu-dhabi-despite-city-lights-1.500784823",
+"rating": "Strong",
+"category": "fireball",
+"lat": 24.45,
+"lon": 54.38,
+"place": "Abu Dhabi, UAE",
+"status": "explained: Geminid meteor",
+"post": "2026-12-16-sightings-2026-12-16-2229.html"
+},
+{
+"date": "2026-12-16",
+"title": "Bright Geminid fireball filmed from Cabo Rojo, Puerto Rico, Dec 14 04:12 UTC (astrophotographer Frankie Lucena, 4K video)",
+"source": "https://watchers.news/2026/12/15/geminid-fireball-puerto-rico/",
+"rating": "Moderate",
+"category": "fireball",
+"lat": 18.09,
+"lon": -67.15,
+"place": "Cabo Rojo, Puerto Rico",
+"status": "explained: Geminid meteor",
+"post": "2026-12-16-sightings-2026-12-16-2229.html"
+},
+{
 "date": "2026-12-13",
 "title": "Department of War ninth PURSUE UAP release, Dec 11: 81 files incl. AARO \"smoke object\" memo (July 18, 2005), 2015 FAA report of six basketball-sized objects off Virginia, first Arizona report (Luke AFB, Mar 8, 2023)",
 "source": "https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/",
