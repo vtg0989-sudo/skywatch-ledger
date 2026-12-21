@@ -1,5 +1,29 @@
 [
 {
+"date": "2026-12-21",
+"title": "Burning light filmed from Cape Chelyuskin, Taymyr, Dec 16 evening, and Yuryung-Khaya, Yakutia (reported Dec 18) (Reshetnev Univ. and Shafer Institute: likely Long March 3B third stage, NORAD 66176, predicted re-entry 15:18 UTC)",
+"source": "https://tass.ru/kosmos/28426885",
+"rating": "Strong",
+"category": "fireball",
+"lat": 77.72,
+"lon": 104.3,
+"place": "Cape Chelyuskin, Taymyr, and northern Yakutia, Russia",
+"status": "likely: Long March 3B rocket stage re-entry",
+"post": "2026-12-21-sightings-2026-12-21-0146.html"
+},
+{
+"date": "2026-12-21",
+"title": "Dark \"jellyfish\" object with long strands filmed over Caspian Sea at Aktau, Kazakhstan, published Dec 20 (anonymous witnesses, filming date not given; unnamed engineer: kite)",
+"source": "https://www.lada.kz/aktau_news/society/162223-nlo-ili-vozdushnyi-zmei-neobychnyi-obekt-s-shchupaltsami-zametili-nad-morem-v-aktau.html",
+"rating": "Moderate",
+"category": "uap",
+"lat": 43.65,
+"lon": 51.13,
+"place": "Off Aktau, Mangystau Region, Kazakhstan",
+"status": "possibly: kite (unconfirmed)",
+"post": "2026-12-21-sightings-2026-12-21-0146.html"
+},
+{
 "date": "2026-12-20",
 "title": "Bright \"winged\" dot in SOHO LASCO C3 images near the sun, Dec 15 20:18–22:06 UTC, viral as \"UFO\" (EarthSky/C. Alex Young: likely sunlit debris near spacecraft; NASA no comment)",
 "source": "https://earthsky.org/sun/sun-news-activity-solar-flare-cme-aurora-updates/",
