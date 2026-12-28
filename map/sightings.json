@@ -1,5 +1,17 @@
 [
 {
+"date": "2026-12-28",
+"title": "Romanian MApN radar detects contact in Moldovan airspace ~120 km east of Iași, Dec 27 early morning; two Turkish F-16s (NATO air policing) scramble from Fetești, go supersonic over Focșani (112 noise calls); target not identified; Moldova reports Geran-type drone crash at Mihăileni, Briceni ~02:20",
+"source": "https://stirileprotv.ro/stiri/actualitate/alerta-radar-la-granita-de-est-mapn-anunta-ca-doua-aeronave-f-16-au-trecut-in-regim-supersonic-deasupra-focsaniului.html",
+"rating": "Strong",
+"category": "uap",
+"lat": 47.16,
+"lon": 29.17,
+"place": "Moldovan airspace east of Iași; Focșani, Romania",
+"status": "likely: stray Russian attack drone (unconfirmed)",
+"post": "2026-12-28-sightings-2026-12-28-0012.html"
+},
+{
 "date": "2026-12-27",
 "title": "Finnish police (NBI) identify object shot down Dec 23 near Pyhäjärvi as Russian Kh-101 cruise missile, Dec 27; electronics recovered, cordon lifted, target and launch crew not yet established (follow-up to Dec 26 entry)",
 "source": "https://news.liga.net/en/war/news/finland-has-officially-confirmed-that-it-shot-down-a-russian-kh-101-the-investigation-is-determining-the-missiles-target",
