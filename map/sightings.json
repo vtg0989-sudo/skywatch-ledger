@@ -12,6 +12,30 @@
 "post": "2026-12-28-sightings-2026-12-28-0012.html"
 },
 {
+"date": "2026-12-28",
+"title": "Drone enters Polish airspace Dec 26 19:24 local (~2.5 min, ~20 km) and crashes in field at Mietkie-Kolonia, ~13 km south of Hrubieszów; no injuries; Def. Min. Kosiniak-Kamysz: likely Russian, flight disrupted by Ukrainian EW (TVP World: likely Geran-type with warhead)",
+"source": "https://www.koreatimes.co.kr/world/20261227/poland-says-russian-drone-crashed-on-its-territory",
+"rating": "Strong",
+"category": "drone",
+"lat": 50.65,
+"lon": 23.89,
+"place": "Mietkie-Kolonia, near Hrubieszów, Lublin Voivodeship, Poland",
+"status": "likely: Russian attack drone",
+"post": "2026-12-28-sightings-2026-12-28-0822.html"
+},
+{
+"date": "2026-12-28",
+"title": "Serbian media (unnamed sources) report drone hovering ~30 min over Jakovo barracks (prosecutor and army pre-investigation) and soldiers shooting down drone in red zone around Prva Iskra plant, Barič, Dec 26 evening; no official confirmation, no wreckage reported",
+"source": "https://www.k1info.rs/vesti/politika/145971/dron-u-jakovu/vest",
+"rating": "Moderate",
+"category": "drone",
+"lat": 44.65,
+"lon": 20.3,
+"place": "Jakovo and Barič, near Belgrade, Serbia",
+"status": "possibly: consumer or media drones (unconfirmed)",
+"post": "2026-12-28-sightings-2026-12-28-0822.html"
+},
+{
 "date": "2026-12-27",
 "title": "Finnish police (NBI) identify object shot down Dec 23 near Pyhäjärvi as Russian Kh-101 cruise missile, Dec 27; electronics recovered, cordon lifted, target and launch crew not yet established (follow-up to Dec 26 entry)",
 "source": "https://news.liga.net/en/war/news/finland-has-officially-confirmed-that-it-shot-down-a-russian-kh-101-the-investigation-is-determining-the-missiles-target",
